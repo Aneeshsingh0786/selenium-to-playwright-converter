@@ -1,0 +1,9 @@
+# Python Dependencies for Selenium → Playwright Converter
+# Install with: pip install -r requirements.txt
+
+# Core dependencies
+flask>=3.0.0              # Web framework for UI server
+flask-cors>=4.0.0         # CORS support for API
+
+# Optional: Java parsing (if we use JavaParser via subprocess)
+# javalang>=0.13.0        # Pure Python Java parser (lightweight alternative)

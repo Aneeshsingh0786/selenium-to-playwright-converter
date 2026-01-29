@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selenium Java → Playwright Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- CodeMirror for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 Selenium → Playwright Converter</h1>
+            <p class="subtitle">Transform TestNG Selenium Java tests into Playwright JavaScript/TypeScript</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h2>📝 Selenium Java Code</h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-secondary" onclick="loadSample()">Load Sample</button>
+                        <button class="btn btn-secondary" onclick="clearInput()">Clear</button>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <textarea id="inputCode" placeholder="Paste your Selenium Java TestNG code here..."></textarea>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="control-group">
+                    <label for="language">Output Language:</label>
+                    <select id="language" class="select">
+                        <option value="javascript">JavaScript</option>
+                        <option value="typescript">TypeScript</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary btn-convert" onclick="convertCode()">
+                    <span class="btn-icon">⚡</span>
+                    Convert to Playwright
+                </button>
+
+                <div class="status-message" id="statusMessage"></div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="panel output-panel">
+                <div class="panel-header">
+                    <h2>✨ Playwright Code</h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-secondary" onclick="copyOutput()" id="copyBtn">Copy</button>
+                        <button class="btn btn-success" onclick="downloadProject()" id="downloadBtn" disabled>
+                            Download Project
+                        </button>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <textarea id="outputCode" placeholder="Converted Playwright code will appear here..." readonly></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversion Report -->
+        <div class="report-section" id="reportSection" style="display: none;">
+            <h3>📊 Conversion Report</h3>
+            <div class="report-content" id="reportContent"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with B.L.A.S.T. Protocol | Powered by Playwright</p>
+            <p class="footer-links">
+                <a href="https://playwright.dev" target="_blank">Playwright Docs</a> |
+                <a href="https://github.com/microsoft/playwright" target="_blank">GitHub</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Converting your code...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
